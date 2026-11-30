@@ -1,6 +1,6 @@
 import { INodeType, INodeTypeDescription } from 'n8n-workflow';
 
-import { agentCreatePreSend, calendarCreatePreSend, idPath } from './GenericFunctions';
+import { agentCreatePreSend, calendarCreatePreSend, idPath, normaliseDateTimes } from './GenericFunctions';
 
 export class Chronary implements INodeType {
   description: INodeTypeDescription = {
@@ -152,7 +152,7 @@ export class Chronary implements INodeType {
             action: 'Create an event',
             routing: {
               request: { method: 'POST' },
-              send: { preSend: [idPath('/v1/calendars/{calendarId}/events')] },
+              send: { preSend: [idPath('/v1/calendars/{calendarId}/events'), normaliseDateTimes] },
             },
           },
           {
@@ -179,7 +179,7 @@ export class Chronary implements INodeType {
             action: 'Update an event',
             routing: {
               request: { method: 'PATCH' },
-              send: { preSend: [idPath('/v1/events/{eventId}')] },
+              send: { preSend: [idPath('/v1/events/{eventId}'), normaliseDateTimes] },
             },
           },
         ],
@@ -200,7 +200,7 @@ export class Chronary implements INodeType {
             action: 'Get agent availability',
             routing: {
               request: { method: 'GET' },
-              send: { preSend: [idPath('/v1/agents/{agentId}/availability')] },
+              send: { preSend: [idPath('/v1/agents/{agentId}/availability'), normaliseDateTimes] },
             },
           },
         ],
@@ -390,7 +390,8 @@ export class Chronary implements INodeType {
         required: true,
         displayOptions: { show: { resource: ['event'], operation: ['create'] } },
         routing: { send: { type: 'body', property: 'start_time' } },
-        description: 'ISO 8601 start time',
+        description:
+          'ISO 8601 start time. A time without a UTC offset (as the date picker gives) is read in the workflow timezone.',
       },
       {
         displayName: 'End Time',
@@ -400,7 +401,8 @@ export class Chronary implements INodeType {
         required: true,
         displayOptions: { show: { resource: ['event'], operation: ['create'] } },
         routing: { send: { type: 'body', property: 'end_time' } },
-        description: 'ISO 8601 end time',
+        description:
+          'ISO 8601 end time. A time without a UTC offset (as the date picker gives) is read in the workflow timezone.',
       },
       {
         displayName: 'Additional Fields',
@@ -449,6 +451,8 @@ export class Chronary implements INodeType {
             type: 'dateTime',
             default: '',
             routing: { send: { type: 'body', property: 'start_time' } },
+            description:
+              'ISO 8601 start time. A time without a UTC offset (as the date picker gives) is read in the workflow timezone.',
           },
           {
             displayName: 'End Time',
@@ -456,6 +460,17 @@ export class Chronary implements INodeType {
             type: 'dateTime',
             default: '',
             routing: { send: { type: 'body', property: 'end_time' } },
+            description:
+              'ISO 8601 end time. A time without a UTC offset (as the date picker gives) is read in the workflow timezone.',
+          },
+          {
+            displayName: 'All Day',
+            name: 'all_day',
+            type: 'boolean',
+            default: false,
+            routing: { send: { type: 'body', property: 'all_day' } },
+            description:
+              'Whether the event is all-day. Turn it on when changing the times of an all-day event so the dates are read as you wrote them; turning it off makes the event timed.',
           },
           {
             displayName: 'Description',
@@ -476,7 +491,8 @@ export class Chronary implements INodeType {
         required: true,
         displayOptions: { show: { resource: ['availability'], operation: ['get'] } },
         routing: { send: { type: 'query', property: 'start' } },
-        description: 'ISO 8601 window start',
+        description:
+          'ISO 8601 window start. A time without a UTC offset (as the date picker gives) is read in the workflow timezone.',
       },
       {
         displayName: 'End',
@@ -486,7 +502,8 @@ export class Chronary implements INodeType {
         required: true,
         displayOptions: { show: { resource: ['availability'], operation: ['get'] } },
         routing: { send: { type: 'query', property: 'end' } },
-        description: 'ISO 8601 window end',
+        description:
+          'ISO 8601 window end. A time without a UTC offset (as the date picker gives) is read in the workflow timezone.',
       },
       {
         displayName: 'Options',

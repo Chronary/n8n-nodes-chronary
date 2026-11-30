@@ -31,6 +31,8 @@ You need a Chronary API key — an org key (`chr_sk_…`) or an agent-scoped key
 **Availability**
 - Get (an agent's free/busy slots over a time window)
 
+**Times and timezones:** a date-time without a UTC offset, such as the date picker's `2026-11-12T10:00:00`, is read in the workflow's timezone (Workflow → Settings → Timezone) and sent with that zone's offset. A time skipped by a daylight-saving change is the moment the skipped hour later; a time that happens twice is the first one. Values that already carry a zone are sent as written; the API accepts `Z` or an RFC 3339 offset such as `-05:00` (for example `{{ $now }}`). When changing the times of an all-day event with Event → Update, also turn on **All Day** so the dates are read as you wrote them.
+
 ## Resources
 
 - [Chronary docs](https://docs.chronary.ai)
