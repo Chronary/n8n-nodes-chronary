@@ -1,6 +1,6 @@
 {
   "name": "@chronary/n8n-nodes-chronary",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "publishConfig": {
     "access": "public"
   },

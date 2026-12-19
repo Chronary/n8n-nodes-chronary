@@ -16,6 +16,8 @@ export class Chronary implements INodeType {
     inputs: ['main'],
     outputs: ['main'],
     credentials: [{ name: 'chronaryApi', required: true }],
+    // Lets n8n build a "Chronary Tool" variant for the AI Agent node (#2235).
+    usableAsTool: true,
     requestDefaults: {
       baseURL: 'https://api.chronary.ai',
       headers: { 'Content-Type': 'application/json' },

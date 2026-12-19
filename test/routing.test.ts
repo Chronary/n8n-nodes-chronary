@@ -603,3 +603,20 @@ test('every dateTime field is sent under a normalised key by an operation that n
     }
   }
 });
+
+test('the node is offered to the AI Agent as a tool (#2235)', () => {
+  // n8n builds the "Chronary Tool" variant only for nodes that set usableAsTool.
+  assert.equal(new Chronary().description.usableAsTool, true);
+});
+
+test('the model cannot switch the resource or operation of a Chronary tool (#2235)', () => {
+  // n8n offers "Let the model define this parameter" only on fields without
+  // noDataExpression, so these flags keep an AI Agent on the operation the
+  // user configured (for example, away from Calendar → Delete).
+  const selectors = properties.filter((p) => p.name === 'resource' || p.name === 'operation');
+  assert.equal(selectors.filter((p) => p.name === 'resource').length, 1, 'one resource property');
+  assert.equal(selectors.filter((p) => p.name === 'operation').length, 4, 'one operation property per resource');
+  for (const prop of selectors) {
+    assert.equal(prop.noDataExpression, true, `${prop.name} (${JSON.stringify(prop.displayOptions?.show ?? {})}) must set noDataExpression`);
+  }
+});

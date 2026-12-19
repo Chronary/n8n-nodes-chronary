@@ -1,9 +1,9 @@
 {
   "artifact": "n8n-node",
-  "version": "0.1.9",
-  "public_tag": "v0.1.9",
-  "private_source_sha": "cc42e3a81dc6875d93dc1fe6fa34ecc149c5043e",
-  "private_release_tag": "public-release/20261130.1-cc42e3a",
+  "version": "0.1.10",
+  "public_tag": "v0.1.10",
+  "private_source_sha": "8c9ea96a6725b0a32b871aacce953e283d6a6d5a",
+  "private_release_tag": "public-release/20261219.1-8c9ea96",
   "publish_registry": true,
-  "generated_at": "2026-11-30T02:37:09.471Z"
+  "generated_at": "2026-12-19T08:35:20.259Z"
 }
